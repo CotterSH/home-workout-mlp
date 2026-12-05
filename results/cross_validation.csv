@@ -1,0 +1,16 @@
+fold,video,actual,centroid,mlp_seed_7,mlp_seed_42,mlp_seed_2026
+1,v_BodyWeightSquats_g21_c01,BodyWeightSquats,BodyWeightSquats,JumpingJack,JumpingJack,JumpingJack
+1,v_PushUps_g22_c01,PushUps,PushUps,PushUps,PushUps,PushUps
+1,v_JumpingJack_g15_c01,JumpingJack,JumpingJack,JumpingJack,JumpingJack,JumpingJack
+2,v_BodyWeightSquats_g15_c01,BodyWeightSquats,BodyWeightSquats,BodyWeightSquats,BodyWeightSquats,BodyWeightSquats
+2,v_PushUps_g15_c01,PushUps,PushUps,PushUps,PushUps,PushUps
+2,v_JumpingJack_g21_c01,JumpingJack,JumpingJack,JumpingJack,JumpingJack,JumpingJack
+3,v_BodyWeightSquats_g17_c01,BodyWeightSquats,BodyWeightSquats,JumpingJack,JumpingJack,JumpingJack
+3,v_PushUps_g17_c01,PushUps,PushUps,PushUps,PushUps,PushUps
+3,v_JumpingJack_g11_c01,JumpingJack,JumpingJack,JumpingJack,JumpingJack,JumpingJack
+4,v_BodyWeightSquats_g12_c01,BodyWeightSquats,BodyWeightSquats,BodyWeightSquats,BodyWeightSquats,BodyWeightSquats
+4,v_PushUps_g20_c01,PushUps,PushUps,BodyWeightSquats,BodyWeightSquats,BodyWeightSquats
+4,v_JumpingJack_g12_c01,JumpingJack,JumpingJack,BodyWeightSquats,BodyWeightSquats,BodyWeightSquats
+5,v_BodyWeightSquats_g08_c01,BodyWeightSquats,BodyWeightSquats,PushUps,PushUps,PushUps
+5,v_PushUps_g24_c01,PushUps,PushUps,PushUps,PushUps,PushUps
+5,v_JumpingJack_g19_c01,JumpingJack,JumpingJack,JumpingJack,JumpingJack,JumpingJack

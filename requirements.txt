@@ -1,0 +1,5 @@
+numpy==1.26.4
+scipy==1.17.1
+matplotlib==3.11.2
+torch==2.8.0
+pillow==13.0.0
