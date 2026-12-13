@@ -1,61 +1,49 @@
-"""Predict one motion file or evaluate the fixed six-video UCF101 test set."""
-import argparse
+"""Evaluate locked models by video, keeping the six earlier pilot clips separate."""
 import json
 from pathlib import Path
-
 import numpy as np
 import torch
-
+from utils.clips import CLASSES, MODELS, RESULTS, clips, raw_path, save_rows
+from utils.model import load_model, design, predict
 from scripts.p1_2_post_processing import process
-from scripts.p2_create_dataset import DATASET, windows
-from scripts.p3_train_mlp import ActionMLP, MODEL, RESULTS
-from utils.clips import CLASSES, clips, processed_path
-from utils.report import save_results
 
+def selected():
+    return json.loads((MODELS/'selection.json').read_text())['variant']
 
-@torch.inference_mode()
-def predict(model, path):
-    if path.suffix == ".npz":
+def score(xyz, model, variant):
+    batch=design(process(xyz),variant)
+    probabilities=predict(model,batch)
+    if probabilities is None:
+        return {'model':variant,'windows':0,'predicted':'Unclassified','score':0.,**{k:0. for k in CLASSES}}
+    return {'model':variant,'windows':len(batch),'predicted':CLASSES[probabilities.argmax()],
+            'score':round(float(max(probabilities)),6),
+            **{k:round(float(p),6) for k,p in zip(CLASSES,probabilities)}}
+
+def evaluate(rows,out):
+    from utils.plot import plot
+    torch.set_num_threads(1)
+    final=selected()
+    variants=list(dict.fromkeys(['xyz',final]))
+    models={v:load_model(v) for v in variants}
+    records=[]
+    for name,action,path in rows:
         with np.load(path) as data:
-            motion = process(data["xyz"])
-    else:
-        motion = np.load(path)
-    batch = windows(motion)
-    if len(batch) == 0:
-        return 0, None
-    # One vote per video: average the class probabilities over its windows.
-    probs = model(torch.from_numpy(batch)).softmax(dim=1).mean(dim=0)
-    return len(batch), probs.numpy()
-
+            xyz=data['xyz']
+        for v in variants:
+            item=score(xyz,models[v],v)
+            records.append(dict(video=name,actual=action,frames=len(xyz),
+                         detected=int(np.isfinite(xyz).all(axis=(1,2)).sum()),**item))
+    save_rows(out/'predictions.csv',records)
+    for v in variants:
+        group=[r for r in records if r['model']==v]
+        print(out.name,v,sum(r['actual']==r['predicted'] for r in group),'/',len(group))
+        print('errors',[(r['video'],r['predicted'],r['score']) for r in group if r['actual']!=r['predicted']])
+    plot(records,variants,out)
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("clip", nargs="?", type=Path, help="Raw .npz or processed .npy")
-    args = parser.parse_args()
-    torch.set_num_threads(1)
-    model = ActionMLP()
-    model.load_state_dict(torch.load(MODEL, map_location="cpu", weights_only=True))
-    model.eval()
-    if args.clip:
-        count, probs = predict(model, args.clip)
-        if probs is None:
-            print("Unclassified: no complete window")
-            return
-        print(f"{args.clip.name}: {CLASSES[probs.argmax()]} ({count} windows)")
-        for label, p in zip(CLASSES, probs):
-            print(f"{label}: {p:.1%}")
-        return
-    tests = [row for row in clips() if row["split"] == "test"]
-    split = json.loads((DATASET / "splits.json").read_text(encoding="utf-8"))
-    if split["test"] != [row["file_path"] for row in tests]:
-        raise ValueError("Clip selection changed. Rebuild the dataset and retrain.")
-    results = []
-    for row in tests:
-        path = processed_path(row)
-        count, probs = predict(model, path)
-        results.append((path.stem, row["action"], count, probs))
-    save_results(RESULTS, results)
+    for part in ['test','pilot']:
+        rows=[(r['name'],r['action'],raw_path(r)) for r in clips() if r['split']==part]
+        evaluate(rows,RESULTS/part)
 
-
-if __name__ == "__main__":
+if __name__=='__main__':
     main()

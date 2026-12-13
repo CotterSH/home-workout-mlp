@@ -19,33 +19,19 @@ def windows(motion):
 
 
 def build_dataset():
+    from utils.clips import folds
     rows = clips()
-    rng = np.random.default_rng(42)
-    split = {"train": [], "val": [], "test": []}
-    for action in sorted(CLASSES):
-        group = sorted((r for r in rows if r["action"] == action and r["split"] == "train"),
-                       key=lambda r: r["file_path"])
-        rng.shuffle(group)
-        split["val"].append(group[0])
-        split["train"].extend(group[1:])
-    split["test"] = [r for r in rows if r["split"] == "test"]
     DATASET.mkdir(exist_ok=True)
-    labels = {name: i for i, name in enumerate(CLASSES)}
-    for part in ("train", "val"):
-        xs, ys = [], []
-        for row in split[part]:
-            path = processed_path(row)
-            batch = windows(np.load(path))
-            if not len(batch):
-                raise ValueError(f"Too few usable frames for {path.name}")
-            xs.append(batch)
-            ys.extend([labels[row["action"]]] * len(batch))
-        np.save(DATASET / f"X_{part}.npy", np.concatenate(xs))
-        np.save(DATASET / f"y_{part}.npy", np.array(ys, dtype=np.int64))
-        print(part, len(xs), "videos,", len(ys), "windows")
-    names = {key: [r["file_path"] for r in batch] for key, batch in split.items()}
-    for name, obj in [("labels", labels), ("splits", names)]:
-        (DATASET / f"{name}.json").write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
+    parts = [{"train": [r["name"] for r in tr], "val": [r["name"] for r in va]}
+             for tr, va in folds(rows)]
+    for file, values in [("labels", {k:i for i,k in enumerate(CLASSES)}), ("folds", parts)]:
+        (DATASET / f"{file}.json").write_text(json.dumps(values, indent=2)+"\n", encoding="utf-8")
+    for r in rows:
+        if r["split"] == "dev":
+            x = np.load(processed_path(r))
+            if not len(windows(x)):
+                raise ValueError(f"No complete window for {r['name']}")
+    print("Five splits of 24 train and 6 validation videos")
 
 
 if __name__ == "__main__":

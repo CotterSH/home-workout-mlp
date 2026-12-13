@@ -10,17 +10,19 @@ import numpy as np
 from utils.clips import clips, raw_path
 
 
-def extract(path, frames=None):
+def extract(path, frames=None, threshold=0.5, keep=1.0):
     poses = []
     video = cv2.VideoCapture(str(path))
     try:
         with mp.solutions.pose.Pose(model_complexity=2, smooth_landmarks=True,
-                                    min_detection_confidence=0.5,
+                                    min_detection_confidence=threshold,
                                     min_tracking_confidence=0.5) as pose:
             while True:
                 ok, frame = video.read()
                 if not ok:
                     break
+                if keep < 1:
+                    frame = frame[:round(frame.shape[0] * keep)]
                 result = pose.process(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
                 if result.pose_world_landmarks:
                     poses.append([(p.x, -p.y, p.z) for p in result.pose_world_landmarks.landmark])
@@ -42,6 +44,8 @@ def main():
         if hashlib.sha256(source.read_bytes()).hexdigest() != row["sha256"]:
             raise ValueError(f"Video differs from the manifest: {source.name}")
         xyz = extract(source, int(row["frames"]))
+        if row["split"] == "dev" and not np.isfinite(xyz).any():
+            xyz = extract(source, int(row["frames"]), threshold=0.3)
         dest = raw_path(row)
         dest.parent.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(dest, xyz=xyz)
