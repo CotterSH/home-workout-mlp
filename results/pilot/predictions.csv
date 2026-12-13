@@ -1,0 +1,13 @@
+video,actual,frames,detected,model,windows,predicted,score,BodyWeightSquats,PushUps,JumpingJack
+v_BodyWeightSquats_g02_c01,BodyWeightSquats,102,102,xyz,5,BodyWeightSquats,0.999856,0.999856,4.2e-05,0.000102
+v_BodyWeightSquats_g02_c01,BodyWeightSquats,102,102,joint4,5,BodyWeightSquats,0.770774,0.770774,0.100351,0.128876
+v_BodyWeightSquats_g06_c01,BodyWeightSquats,179,179,xyz,10,BodyWeightSquats,0.983626,0.983626,4e-06,0.016369
+v_BodyWeightSquats_g06_c01,BodyWeightSquats,179,179,joint4,10,BodyWeightSquats,0.909884,0.909884,0.001132,0.088984
+v_JumpingJack_g02_c01,JumpingJack,63,63,xyz,3,JumpingJack,0.998373,0.001626,1e-06,0.998373
+v_JumpingJack_g02_c01,JumpingJack,63,63,joint4,3,JumpingJack,0.896602,0.047689,0.055709,0.896602
+v_JumpingJack_g06_c01,JumpingJack,71,71,xyz,3,BodyWeightSquats,0.994997,0.994997,2.4e-05,0.004979
+v_JumpingJack_g06_c01,JumpingJack,71,71,joint4,3,BodyWeightSquats,0.553401,0.553401,0.006013,0.440586
+v_PushUps_g02_c01,PushUps,67,67,xyz,3,PushUps,0.999983,1.7e-05,0.999983,0.0
+v_PushUps_g02_c01,PushUps,67,67,joint4,3,PushUps,0.994687,0.000238,0.994687,0.005074
+v_PushUps_g06_c01,PushUps,85,84,xyz,4,PushUps,0.99997,3e-05,0.99997,0.0
+v_PushUps_g06_c01,PushUps,85,84,joint4,4,PushUps,0.946529,0.01921,0.946529,0.034262
