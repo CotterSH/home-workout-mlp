@@ -1,0 +1,11 @@
+view,model,n,errors,fixed,lost,missing,BodyWeightSquats,PushUps,JumpingJack
+full,original,24,1,0,0,0,0,1,0
+full,control,24,1,0,0,0,0,1,0
+full,cross,24,1,0,0,0,0,1,0
+full,span,24,1,0,0,0,0,1,0
+full,switch,24,1,0,0,0,0,1,0
+crop,original,24,9,1,4,0,1,0,8
+crop,control,24,6,0,0,0,1,1,4
+crop,cross,24,0,6,0,0,0,0,0
+crop,span,24,1,5,0,0,0,1,0
+crop,switch,24,2,4,0,0,1,1,0
