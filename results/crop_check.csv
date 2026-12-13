@@ -1,0 +1,11 @@
+video,keep,detected,model,windows,predicted,score,BodyWeightSquats,PushUps,JumpingJack
+v_JumpingJack_g01_c01,1.0,93,joint4,5,JumpingJack,0.919203,0.075371,0.005426,0.919203
+v_JumpingJack_g01_c01,0.65,93,joint4,5,JumpingJack,0.605576,0.390213,0.004211,0.605576
+v_JumpingJack_g03_c01,1.0,56,joint4,2,BodyWeightSquats,0.840863,0.840863,0.020974,0.138163
+v_JumpingJack_g03_c01,0.65,56,joint4,2,BodyWeightSquats,0.884353,0.884353,0.002118,0.11353
+v_JumpingJack_g04_c01,1.0,54,joint4,2,JumpingJack,0.951218,0.04254,0.006242,0.951218
+v_JumpingJack_g04_c01,0.65,51,joint4,2,JumpingJack,0.799722,0.107011,0.093267,0.799722
+v_JumpingJack_g05_c01,1.0,81,joint4,4,BodyWeightSquats,0.74893,0.74893,0.001836,0.249235
+v_JumpingJack_g05_c01,0.65,81,joint4,4,JumpingJack,0.679777,0.315713,0.00451,0.679777
+v_JumpingJack_g07_c01,1.0,87,joint4,4,JumpingJack,0.96424,0.02754,0.00822,0.96424
+v_JumpingJack_g07_c01,0.65,88,joint4,4,JumpingJack,0.597981,0.397691,0.004328,0.597981

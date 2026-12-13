@@ -1,0 +1,10 @@
+training,view,n,hits,fixed,lost,changed_videos,missing,BodyWeightSquats,PushUps,JumpingJack,seed_42,seed_7,seed_2026
+original,full,90,85,0,0,0,0,30,30,25,28,28,29
+original,crop,90,73,0,0,0,0,30,25,18,24,24,25
+original,mild,90,88,0,0,0,0,30,30,28,29,29,30
+repeat,full,90,83,1,3,2,0,30,27,26,28,27,28
+repeat,crop,90,77,4,0,2,0,30,27,20,25,26,26
+repeat,mild,90,87,0,1,1,0,30,30,27,29,29,29
+augment,full,90,87,2,0,1,0,30,30,27,29,29,29
+augment,crop,90,84,11,0,4,0,30,30,24,28,28,28
+augment,mild,90,90,2,0,1,0,30,30,30,30,30,30

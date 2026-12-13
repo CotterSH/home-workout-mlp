@@ -1,0 +1,11 @@
+model,condition,n,hits,flips,lost,gained,mean_true_prob
+xyz,whole,90,73,0,0,0,0.797845
+xyz,first,90,68,10,6,1,0.766291
+xyz,last,90,71,5,2,0,0.800115
+xyz,yaw45,90,78,9,2,7,0.842606
+xyz,yaw_minus45,90,72,15,8,7,0.77842
+joint4,whole,90,85,0,0,0,0.834182
+joint4,first,90,78,11,9,2,0.788208
+joint4,last,90,81,4,4,0,0.839293
+joint4,yaw45,90,85,0,0,0,0.834182
+joint4,yaw_minus45,90,85,0,0,0,0.834182

@@ -1,0 +1,9 @@
+model,correct,n,mean_true_probability,mean_loss
+xyz,True,73,0.9647458,0.0424432
+xyz,False,17,0.0811536,5.0562223
+joint4,True,85,0.8711893,0.1485747
+joint4,False,5,0.2050497,2.3793594
+arm5,True,84,0.8879188,0.1267595
+arm5,False,6,0.1441524,2.6599164
+full5,True,85,0.564331,0.5843257
+full5,False,5,0.2237168,1.5734589

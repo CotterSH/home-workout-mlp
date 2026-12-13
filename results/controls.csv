@@ -1,0 +1,8 @@
+condition,windows,hits,n,BodyWeightSquats,PushUps,JumpingJack,seed_42,seed_7,seed_2026,flips
+native,158,85,90,30,30,25,28,28,29,0
+fps25,148,85,90,30,30,25,28,28,29,0
+fps30,184,84,90,30,30,24,28,28,28,1
+no_knee,158,69,90,27,28,14,23,23,23,16
+no_elbow,158,84,90,30,30,24,28,28,28,1
+no_ankle_gap,158,86,90,30,29,27,28,29,29,3
+no_tilt,158,56,90,30,8,18,18,18,20,31
