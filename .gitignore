@@ -12,3 +12,12 @@ data/raw_videos/
 data/processed/
 data/dataset/*.npy
 data/output/
+*.gif
+*.webm
+*.m4v
+*.m4a
+*.mpg
+*.zip
+personal/
+*.dylib
+*.so
