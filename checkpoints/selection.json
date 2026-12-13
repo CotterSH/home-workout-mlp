@@ -1,0 +1,11 @@
+{
+  "variant": "joint4",
+  "seed": 42,
+  "epochs": 30,
+  "criterion": "Highest mean video accuracy, then lowest mean log loss, then fewest parameters",
+  "classes": [
+    "BodyWeightSquats",
+    "PushUps",
+    "JumpingJack"
+  ]
+}
