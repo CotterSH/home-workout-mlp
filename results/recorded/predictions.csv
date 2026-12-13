@@ -1,0 +1,13 @@
+video,actual,frames,detected,model,windows,predicted,score,BodyWeightSquats,PushUps,JumpingJack
+JumpingJack_front,JumpingJack,641,641,xyz,41,JumpingJack,0.997635,0.002365,0.0,0.997635
+JumpingJack_front,JumpingJack,641,641,joint4,41,JumpingJack,0.677566,0.315777,0.006657,0.677566
+JumpingJack_side,JumpingJack,703,701,xyz,45,JumpingJack,0.980737,0.019262,1e-06,0.980737
+JumpingJack_side,JumpingJack,703,701,joint4,45,JumpingJack,0.687069,0.307115,0.005816,0.687069
+BodyWeightSquats_front,BodyWeightSquats,741,741,xyz,48,BodyWeightSquats,0.987961,0.987961,3.3e-05,0.012006
+BodyWeightSquats_front,BodyWeightSquats,741,741,joint4,48,BodyWeightSquats,0.881723,0.881723,0.002168,0.116109
+BodyWeightSquats_side,BodyWeightSquats,714,714,xyz,46,BodyWeightSquats,0.980391,0.980391,4.1e-05,0.019568
+BodyWeightSquats_side,BodyWeightSquats,714,714,joint4,46,BodyWeightSquats,0.90475,0.90475,0.004338,0.090913
+PushUps_front,PushUps,639,619,xyz,41,PushUps,0.999995,5e-06,0.999995,0.0
+PushUps_front,PushUps,639,619,joint4,41,PushUps,0.833843,0.034661,0.833843,0.131496
+PushUps_side,PushUps,650,650,xyz,42,PushUps,0.999941,5.9e-05,0.999941,0.0
+PushUps_side,PushUps,650,650,joint4,42,PushUps,0.918188,0.010002,0.918188,0.07181

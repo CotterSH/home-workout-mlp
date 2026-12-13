@@ -1,0 +1,7 @@
+video,windows,correct_windows,knee_range_deg,elbow_range_deg,ankle_range_ratio,tilt_deg
+JumpingJack_front,41,36,7.0196,15.7839,0.4005,8.7423
+JumpingJack_side,45,41,10.8357,28.0124,0.2637,6.4918
+BodyWeightSquats_front,48,46,57.5609,45.3722,0.1274,11.3525
+BodyWeightSquats_side,46,46,53.2382,25.3143,0.3531,15.9642
+PushUps_front,41,41,9.8151,30.6839,0.2261,72.2802
+PushUps_side,42,42,3.9845,38.2901,0.1388,79.933

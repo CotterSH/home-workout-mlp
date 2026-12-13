@@ -1,0 +1,5 @@
+view,prediction,count,knee_mean,ankle_mean
+front,JumpingJack,36,7.2224,0.4368
+front,BodyWeightSquats,5,5.5595,0.1391
+side,JumpingJack,41,9.8214,0.2625
+side,BodyWeightSquats,4,21.2322,0.2766
