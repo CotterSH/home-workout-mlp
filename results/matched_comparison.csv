@@ -1,7 +1,0 @@
-video,actual,mlp_12,centroid_12,centroid_15
-v_BodyWeightSquats_g02_c01,BodyWeightSquats,BodyWeightSquats,BodyWeightSquats,BodyWeightSquats
-v_BodyWeightSquats_g06_c01,BodyWeightSquats,BodyWeightSquats,BodyWeightSquats,BodyWeightSquats
-v_PushUps_g02_c01,PushUps,PushUps,PushUps,PushUps
-v_PushUps_g06_c01,PushUps,PushUps,PushUps,PushUps
-v_JumpingJack_g02_c01,JumpingJack,JumpingJack,JumpingJack,JumpingJack
-v_JumpingJack_g06_c01,JumpingJack,BodyWeightSquats,BodyWeightSquats,JumpingJack

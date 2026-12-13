@@ -1,3 +1,0 @@
-view,tracked_frames,hip_x_median,hip_x_min,hip_x_max,windows,prediction,BodyWeightSquats,PushUps,JumpingJack
-full,71,0.15526275,0.14884475,0.15988901,3,BodyWeightSquats,0.64152735,0.002049859,0.3564228
-focus,71,0.48432705,0.47984612,0.4980008,3,BodyWeightSquats,0.55080205,0.00020080489,0.44899717
